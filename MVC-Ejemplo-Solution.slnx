@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Mvc-Ejemplo.Application/Mvc-Ejemplo.Application.csproj" />
+  <Project Path="Mvc-Ejemplo.Domain/Mvc-Ejemplo.Domain.csproj" />
+  <Project Path="Mvc-Ejemplo.Infrastructure/Mvc-Ejemplo.Infrastructure.csproj" />
+  <Project Path="MVC-Ejemplo.web/MVC-Ejemplo.web.csproj" />
+</Solution>

@@ -1,0 +1,34 @@
+﻿@model List<Mvc_Ejemplo.Domain.Entities.Student>
+
+<h1>Students</h1>
+<a asp-controller="Student" asp-action="Create" class="btn btn-primary mb-3">Create Student</a>
+
+<table id="dt2" class="table table-striped">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Country</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach(var Student in Model)
+        {
+            <tr>
+                <td>@Student.Id</td>
+                <td>@Student.FullName</td>
+                <td>@Student.Age</td>
+                <td>@Student.Country</td>
+                <td>
+                    <a asp-controller="Student" asp-action="Edit" asp-route-id="@Student.Id" class="btn btn-warning"><i class="bi bi-pencil">Edit</i></a>
+                    <a asp-controller="Student" asp-action="Delete" asp-route-id="@Student.Id" class="btn btn-danger"><i class="bi bi-trash">Delete</i></a>
+                </td>
+            </tr>
+        }
+
+
+    </tbody>
+
+</table>
