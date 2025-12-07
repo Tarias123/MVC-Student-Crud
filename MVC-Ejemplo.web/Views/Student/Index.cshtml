@@ -10,6 +10,7 @@
             <th>Name</th>
             <th>Age</th>
             <th>Country</th>
+            <th>Cursos</th>
             <th>Actions</th>
         </tr>
     </thead>
@@ -18,9 +19,10 @@
         {
             <tr>
                 <td>@Student.Id</td>
-                <td>@Student.FullName</td>
+                <td>@Student.FullName</td>  
                 <td>@Student.Age</td>
                 <td>@Student.Country</td>
+                <td>@Student.Curso</td>
                 <td>
                     <a asp-controller="Student" asp-action="Edit" asp-route-id="@Student.Id" class="btn btn-warning"><i class="bi bi-pencil">Edit</i></a>
                     <a asp-controller="Student" asp-action="Delete" asp-route-id="@Student.Id" class="btn btn-danger"><i class="bi bi-trash">Delete</i></a>

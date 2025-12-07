@@ -22,6 +22,33 @@ namespace Mvc_Ejemplo.Infrastructure.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("Mvc_Ejemplo.Domain.Entities.Cursos", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Descripcion")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<DateTime>("FechaFin")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("FechaInicio")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Nombre")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Cursos");
+                });
+
             modelBuilder.Entity("Mvc_Ejemplo.Domain.Entities.Student", b =>
                 {
                     b.Property<int>("Id")
@@ -42,6 +69,38 @@ namespace Mvc_Ejemplo.Infrastructure.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Students");
+                });
+
+            modelBuilder.Entity("Student_Curso", b =>
+                {
+                    b.Property<int>("CursoId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("StudentId")
+                        .HasColumnType("int");
+
+                    b.HasKey("CursoId", "StudentId");
+
+                    b.HasIndex("StudentId");
+
+                    b.ToTable("Student_Curso");
+                });
+
+            modelBuilder.Entity("Student_Curso", b =>
+                {
+                    b.HasOne("Mvc_Ejemplo.Domain.Entities.Cursos", null)
+                        .WithMany()
+                        .HasForeignKey("CursoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("Fk_StudentCurso_Cursos_CursoId");
+
+                    b.HasOne("Mvc_Ejemplo.Domain.Entities.Student", null)
+                        .WithMany()
+                        .HasForeignKey("StudentId")
+                        .OnDelete(DeleteBehavior.ClientCascade)
+                        .IsRequired()
+                        .HasConstraintName("Fk_StudentCurso_Students_StudentId");
                 });
 #pragma warning restore 612, 618
         }

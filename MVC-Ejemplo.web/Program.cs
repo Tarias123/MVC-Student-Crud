@@ -8,7 +8,7 @@ var connectionString = builder.Configuration.GetConnectionString("ConexionSQL");
 
 builder.Services.AddDbContext<AppDbContext>(
     options => options.UseSqlServer(connectionString)
-    )
+    )   
 ;
 
 // Add services to the container.
